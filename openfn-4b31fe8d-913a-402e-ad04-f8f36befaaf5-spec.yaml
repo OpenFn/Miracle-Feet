@@ -2976,14 +2976,16 @@ workflows:
             state.handlePhoto = function handlePhoto(state, photoField) {
             const baseUrl = `https://www.commcarehq.org/a/${state.data.domain}/api/form/attachment/`;
             const uuid = state.data.metadata.instanceID;
+             const visitType = state.data.form.subcase_0.case.update.visit_type;
             const hasPhotos =
-              state.data.form.photos && state.data.form.photos.add_photos == 'yes' ||
-              state.data.form.visit_type == 'telehealth' ||
-              state.data.form.visit_type == 'telerehabilitation_-_audio_only' ||
-              state.data.form.visit_type == 'telerehabilitation_-_audio_and_visual';
-            const image = hasPhotos
-              ? state.data.form.photos.photos[`${photoField}`]
-              : null;
+               (state.data.form.photos && state.data.form.photos.add_photos == 'yes') ||
+              visitType == 'telehealth' ||
+              visitType == 'telerehabilitation_-_audio_only' ||
+              visitType == 'telerehabilitation_-_audio_and_visual';
+            const image =
+              hasPhotos && state.data.form.photos && state.data.form.photos.photos
+                ? state.data.form.photos.photos[`${photoField}`]
+                : null;
             return image ? `${baseUrl}${uuid}/${image}` : '';
           };
             
